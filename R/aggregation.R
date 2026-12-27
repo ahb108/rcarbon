@@ -376,7 +376,8 @@ ckde<- function(x,timeRange,bw,normalised=FALSE)
 	if (!"simdates" %in% class(x)){
 		stop("x must be an object of class 'simdates'.")
 	}
-	true.timeRange = c(max(x$sdates),min(x$sdates))
+	# Ascending: with from > to, density() drops the dates within 4*bw of either end
+	true.timeRange = range(x$sdates)
 	nsim = nrow(x$sdates)
 	boot = FALSE
 	if (any(class(x$weight)%in%c('matrix','array'))){boot=TRUE}
