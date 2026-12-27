@@ -703,6 +703,7 @@ spkde <- function(x, coords, sbw, focalyear, tbw, win, cellres, bins=NA, backsig
         if (!is.na(backsight)){
             bsBP <- focalyear + backsight
             bswt <- gaussW(x, bsBP, tbw)
+            if (!is.na(bins)[1]){ bswt <- bswt / bindf$ndates }
             t0 <- density(pppA, weights=bswt, eps=cellres, sigma=sbw)
             tmp <- eval(changexpr)
             tmp[as.matrix(tk) < maskthresh] <- NA
