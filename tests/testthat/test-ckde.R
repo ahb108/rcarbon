@@ -9,8 +9,9 @@ test_that("ckde() keeps the dates close to both ends of the sampled range", {
   sims <- structure(list(sdates = rbind(dates, dates), weight = rep(1 / n, n)),
                     class = c("simdates", "list"))
   res <- ckde(sims, timeRange = c(7000, 3000), bw = 200, normalised = TRUE)
-  expect_equal(res$res.matrix[, 1], direct_kde(7000:3000, dates, 1 / n, 200),
-               tolerance = 1e-2)
+  # As a ratio: the densities are so small that a tolerance on them would be absolute
+  expect_equal(res$res.matrix[, 1] / direct_kde(7000:3000, dates, 1 / n, 200),
+               rep(1, 4001), tolerance = 1e-2)
 })
 
 test_that("ckde() keeps these dates with weights and bootstrapped samples", {
@@ -22,9 +23,9 @@ test_that("ckde() keeps these dates with weights and bootstrapped samples", {
   sims <- structure(list(sdates = rbind(dates, dates), weight = w),
                     class = c("simdates", "list"))
   res <- ckde(sims, timeRange = c(7000, 3000), bw = 200)
-  expect_equal(res$res.matrix[, 1], expected, tolerance = 1e-2)
+  expect_equal(res$res.matrix[, 1] / expected, rep(1, 4001), tolerance = 1e-2)
 
   sims$weight <- rbind(w, w)
   res <- ckde(sims, timeRange = c(7000, 3000), bw = 200)
-  expect_equal(res$res.matrix[, 1], expected, tolerance = 1e-2)
+  expect_equal(res$res.matrix[, 1] / expected, rep(1, 4001), tolerance = 1e-2)
 })
